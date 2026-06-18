@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Detalhe do protocolo | CEUA CAFS-UFPI</title>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20260617-4" />
+  </head>
+  <body>
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1 id="titulo">Protocolo</h1>
+          <p id="meta" class="muted"></p>
+        </div>
+        <a class="button ghost" href="../../pages/dashboard.html">Voltar</a>
+      </div>
+      <div data-message class="message"></div>
+
+      <section class="grid two">
+        <article class="panel">
+          <h2>Dados do protocolo</h2>
+          <div id="dados" class="grid"></div>
+          <div class="actions" style="margin-top: 16px">
+            <button id="submitBtn" type="button">Submeter protocolo</button>
+          </div>
+          <div id="parecerActions" class="actions" style="margin-top: 12px"></div>
+        </article>
+
+        <article class="panel">
+          <h2>Anexar documento</h2>
+          <div id="documentosStatus" class="doc-status"></div>
+          <form id="uploadForm" class="form">
+            <div class="field">
+              <label for="tipoDocumento">Tipo de documento</label>
+              <select id="tipoDocumento" name="tipo_documento" required>
+              </select>
+            </div>
+            <div class="field">
+              <label for="arquivo">Arquivo PDF ou DOCX</label>
+              <input id="arquivo" name="arquivo" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required />
+            </div>
+            <button type="submit">Enviar documento</button>
+          </form>
+        </article>
+      </section>
+
+      <section id="statusPanel" class="panel hidden" style="margin-top: 16px">
+        <h2>Triagem e distribuicao</h2>
+        <form id="statusForm" class="form">
+          <div class="grid two">
+            <div class="field">
+              <label for="status">Status</label>
+              <select id="status" name="status">
+                <option value="SUBMETIDO">Submetido</option>
+                <option value="EM_TRIAGEM">Em triagem</option>
+                <option value="DISTRIBUIDO">Distribuido</option>
+                <option value="EM_JULGAMENTO">Em julgamento</option>
+                <option value="COM_PENDENCIA">Com pendencia</option>
+                <option value="CONCLUIDO">Concluido</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="relator">Relator CEUA</label>
+              <select id="relator" name="relator_id">
+                <option value="">Selecione ao distribuir</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid three">
+            <div class="field"><label for="inicioAprovado">Inicio aprovado</label><input id="inicioAprovado" name="data_inicio_aprovada" type="date" /></div>
+            <div class="field"><label for="terminoAprovado">Termino aprovado</label><input id="terminoAprovado" name="data_termino_aprovada" type="date" /></div>
+            <div class="field"><label for="previsaoRelatorio">Previsao de relatorio</label><input id="previsaoRelatorio" name="data_prevista_relatorio" type="date" /></div>
+          </div>
+          <fieldset class="fieldset">
+            <label><input type="checkbox" name="parecer_liberado_ao_solicitante" /> Liberar parecer ao solicitante</label>
+          </fieldset>
+          <button type="submit">Atualizar status</button>
+        </form>
+      </section>
+
+      <section class="panel" style="margin-top: 16px">
+        <h2>Documentos anexados</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Documento</th><th>Tipo</th><th>MIME</th><th>Tamanho</th><th>Acao</th></tr></thead>
+            <tbody id="documentos"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-top: 16px">
+        <h2>Timeline</h2>
+        <div id="timeline" class="timeline"></div>
+      </section>
+    </main>
+    <script type="module" src="../../assets/protocolo-detalhe.js?v=20260618-demo"></script>
+  </body>
+</html>
+
+

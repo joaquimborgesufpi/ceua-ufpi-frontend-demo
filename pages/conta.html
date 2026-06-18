@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Minha conta | CEUA CAFS-UFPI</title>
+    <link rel="stylesheet" href="../assets/styles.css?v=20260617-4" />
+  </head>
+  <body>
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1>Minha conta</h1>
+          <p class="muted">Consulte seus dados e altere sua senha local.</p>
+        </div>
+        <a class="button ghost" href="../pages/dashboard.html">Voltar</a>
+      </div>
+      <div data-message class="message"></div>
+      <section class="grid two">
+        <article class="panel">
+          <h2>Dados do usuario</h2>
+          <div id="accountData" class="grid"></div>
+          <div class="actions" style="margin-top: 14px">
+            <button class="secondary hidden" id="requestReactivation" type="button">Solicitar reativacao</button>
+          </div>
+        </article>
+        <form id="passwordForm" class="panel form">
+          <h2>Alterar senha</h2>
+          <div class="field">
+            <label for="senhaAtual">Senha atual</label>
+            <input id="senhaAtual" name="senha_atual" type="password" minlength="8" required />
+          </div>
+          <div class="field">
+            <label for="novaSenha">Nova senha</label>
+            <input id="novaSenha" name="nova_senha" type="password" minlength="8" required />
+          </div>
+          <button type="submit">Atualizar senha</button>
+        </form>
+      </section>
+    </main>
+    <script type="module" src="../assets/conta.js?v=20260618-demo"></script>
+  </body>
+</html>
+
+

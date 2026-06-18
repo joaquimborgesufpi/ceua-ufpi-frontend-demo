@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Entrar | CEUA CAFS-UFPI</title>
+    <link rel="stylesheet" href="./assets/styles.css?v=20260616-2" />
+  </head>
+  <body>
+    <main class="auth-page">
+      <section class="auth-box">
+        <div class="intro">
+          <div class="brand">
+            <strong>CEUA CAFS-UFPI</strong>
+            <span>Comissao de Etica no Uso de Animais</span>
+          </div>
+          <h1>Gestao de protocolos, documentos e pareceres em um fluxo unico.</h1>
+          <p>Submeta formularios, acompanhe status, anexe documentos e emita julgamentos com sigilo e auditoria.</p>
+          <p><strong>Modo demonstrativo:</strong> esta versao navega por todas as telas com dados ficticios e sem backend.</p>
+          <div class="soft-note">
+            <strong>Acessos demo</strong><br />
+            admin.demo@ufpi.edu.br<br />
+            secretaria.demo@ufpi.edu.br<br />
+            relator.demo@ufpi.edu.br<br />
+            solicitante.demo@ufpi.edu.br<br />
+            pendente.demo@ufpi.edu.br<br />
+            <br />
+            <strong>Senha:</strong> Demo@123456
+          </div>
+        </div>
+        <div class="panel tabs">
+          <div data-message class="message"></div>
+          <form id="loginForm" class="form">
+            <h2>Acesso ao sistema</h2>
+            <div class="field">
+              <label for="loginEmail">E-mail ou usuario institucional</label>
+              <input id="loginEmail" name="email" autocomplete="username" required />
+            </div>
+            <div class="field">
+              <label for="loginSenha">Senha</label>
+              <input id="loginSenha" name="senha" type="password" autocomplete="current-password" required />
+            </div>
+            <button type="submit">Entrar</button>
+          </form>
+          <form id="registerForm" class="form">
+            <h2>Cadastro de solicitante</h2>
+            <div class="grid two">
+              <div class="field">
+                <label for="nome">Nome completo</label>
+                <input id="nome" name="nome" required />
+              </div>
+              <div class="field">
+                <label for="email">E-mail institucional</label>
+                <input id="email" name="email" type="email" required />
+              </div>
+            </div>
+            <div class="grid two">
+              <div class="field">
+                <label for="senha">Senha</label>
+                <input id="senha" name="senha" type="password" minlength="8" required />
+              </div>
+              <div class="field">
+                <label for="siape">SIAPE ou matricula</label>
+                <input id="siape" name="siape_matricula" />
+              </div>
+            </div>
+            <div class="actions">
+              <button class="secondary" type="submit">Criar conta</button>
+              <a class="button ghost" href="./pages/dashboard.html">Explorar demonstracao</a>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./assets/auth.js?v=20260618-demo"></script>
+  </body>
+</html>
+
+

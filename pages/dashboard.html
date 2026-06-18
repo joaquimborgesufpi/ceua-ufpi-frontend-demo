@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Painel | CEUA CAFS-UFPI</title>
+    <link rel="stylesheet" href="../assets/styles.css?v=20260617-7" />
+  </head>
+  <body>
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Operacao</span>
+          <h1>Painel de protocolos</h1>
+          <p class="muted">Acompanhe a fila operacional com filtros, contexto do protocolo e acesso rapido ao andamento.</p>
+        </div>
+        <a class="button" href="../pages/protocolos/novo.html">Novo protocolo</a>
+      </div>
+      <div data-message class="message"></div>
+      <section class="grid four stats-grid" id="stats"></section>
+      <section class="panel" style="margin-top: 16px">
+        <div class="panel-header">
+          <div>
+            <h2>Protocolos</h2>
+            <p id="protocolSummary" class="muted">Carregando protocolos...</p>
+          </div>
+          <div id="protocolFilterChips" class="filter-chips"></div>
+        </div>
+        <form id="protocolFilters" class="form" style="margin-bottom: 14px">
+          <div class="grid four">
+            <div class="field"><label>Busca</label><input name="search" placeholder="Titulo ou numero" /></div>
+            <div class="field">
+              <label>Status</label>
+              <select name="status">
+                <option value="">Todos</option>
+                <option value="RASCUNHO">Rascunho</option>
+                <option value="SUBMETIDO">Submetido</option>
+                <option value="EM_TRIAGEM">Em triagem</option>
+                <option value="DISTRIBUIDO">Distribuido</option>
+                <option value="EM_JULGAMENTO">Em julgamento</option>
+                <option value="COM_PENDENCIA">Com pendencia</option>
+                <option value="CONCLUIDO">Concluido</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Tipo</label>
+              <select name="tipo">
+                <option value="">Todos</option>
+                <option value="PESQUISA">Pesquisa</option>
+                <option value="ENSINO_EXTENSAO">Ensino/extensao</option>
+                <option value="RELATORIO_PARCIAL">Relatorio parcial</option>
+                <option value="RELATORIO_FINAL_PESQUISA">Relatorio final pesquisa</option>
+                <option value="RELATORIO_FINAL_ENSINO_EXTENSAO">Relatorio final ensino/extensao</option>
+                <option value="PRORROGACAO">Prorrogacao</option>
+                <option value="ALTERACAO">Alteracao</option>
+                <option value="DOACAO">Doacao</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Periodo</label>
+              <select name="periodo_dias">
+                <option value="">Todos</option>
+                <option value="30">Ultimos 30 dias</option>
+                <option value="90">Ultimos 90 dias</option>
+                <option value="180">Ultimos 180 dias</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid three">
+            <div class="field">
+              <label>Relator</label>
+              <select name="relator_id" id="dashboardRelator">
+                <option value="">Todos</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Por pagina</label>
+              <select name="page_size">
+                <option value="10">10</option>
+                <option value="25" selected>25</option>
+                <option value="50">50</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Fila</label>
+              <label><input type="checkbox" name="somente_triagem" /> Somente protocolos em triagem</label>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="submit">Aplicar filtros</button>
+            <button class="ghost" type="button" id="clearProtocolFilters">Limpar</button>
+          </div>
+        </form>
+        <section id="batchDistributionPanel" class="panel subtle hidden" style="margin-bottom: 14px">
+          <div class="section-head compact">
+            <div>
+              <h3>Distribuicao em lote</h3>
+              <p id="batchSummary" class="muted">Selecione protocolos em triagem para distribuir em lote.</p>
+            </div>
+          </div>
+          <div class="grid three">
+            <div class="field">
+              <label for="batchRelator">Relator CEUA</label>
+              <select id="batchRelator">
+                <option value="">Selecione o relator</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="selectAllTriagem">Selecao rapida</label>
+              <label><input id="selectAllTriagem" type="checkbox" /> Marcar todos da pagina</label>
+            </div>
+            <div class="actions" style="align-self: end">
+              <button id="batchDistributeButton" type="button" disabled>Distribuir selecionados</button>
+            </div>
+          </div>
+        </section>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th id="batchColumnHead">Lote</th>
+                <th>Protocolo</th>
+                <th>Tipo</th>
+                <th>Status</th>
+                <th>Contexto</th>
+                <th>Datas-chave</th>
+                <th>Acoes</th>
+              </tr>
+            </thead>
+            <tbody id="protocolRows"></tbody>
+          </table>
+        </div>
+        <div class="actions" style="margin-top: 14px">
+          <button class="ghost" type="button" id="prevProtocolPage">Anterior</button>
+          <span id="protocolPageInfo" class="muted"></span>
+          <button class="ghost" type="button" id="nextProtocolPage">Proxima</button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="../assets/dashboard.js?v=20260618-demo"></script>
+  </body>
+</html>
+
+

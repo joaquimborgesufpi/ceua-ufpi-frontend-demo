@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Usuarios | CEUA CAFS-UFPI</title>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20260617-7" />
+  </head>
+  <body>
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Administracao</span>
+          <h1>Usuarios administrativos</h1>
+          <p class="muted">Crie, ajuste perfis e desative contas locais com controle granular.</p>
+        </div>
+        <a class="button ghost" href="../../pages/dashboard.html">Voltar</a>
+      </div>
+      <div data-message class="message"></div>
+      <section class="grid two">
+        <form id="userForm" class="panel form">
+          <div class="panel-header compact">
+            <div>
+              <h2>Novo usuario local</h2>
+              <p class="muted">Use este cadastro para secretaria, membro CEUA, administrador ou solicitante local.</p>
+            </div>
+          </div>
+          <div class="grid two">
+            <div class="field"><label>Nome</label><input name="nome" required /></div>
+            <div class="field"><label>E-mail</label><input name="email" type="email" required /></div>
+          </div>
+          <div class="grid three">
+            <div class="field"><label>Senha</label><input name="senha" type="password" minlength="8" required /></div>
+            <div class="field"><label>SIAPE/matricula</label><input name="siape_matricula" /></div>
+            <div class="field"><label>Campus/centro</label><input name="campus_centro" /></div>
+          </div>
+          <fieldset class="fieldset">
+            <legend>Perfis</legend>
+            <label><input type="checkbox" name="perfis" value="ESTUDANTE_PESQUISADOR" /> Solicitante</label>
+            <label><input type="checkbox" name="perfis" value="SECRETARIA" checked /> Secretaria</label>
+            <label><input type="checkbox" name="perfis" value="MEMBRO_CEUA" /> Membro CEUA</label>
+            <label><input type="checkbox" name="perfis" value="ADMIN" /> Administrador</label>
+          </fieldset>
+          <div class="grid two">
+            <div class="field"><label>Funcao</label><input name="funcao" /></div>
+            <div class="field"><label>Curso/departamento</label><input name="curso_departamento" /></div>
+          </div>
+          <button type="submit">Criar usuario</button>
+        </form>
+        <section class="panel subtle list-shell">
+          <div>
+            <h2>Boas praticas operacionais</h2>
+            <p class="muted">A administracao deve ser usada para governanca da conta. Consultas do dia a dia continuam na area de consulta operacional.</p>
+          </div>
+          <div class="soft-note">
+            Perfis elevam permissao dentro do sistema. Use <strong>SECRETARIA</strong> para triagem e distribuicao, <strong>MEMBRO CEUA</strong> para relatoria e <strong>ADMIN</strong> apenas para governanca.
+          </div>
+        </section>
+      </section>
+      <section class="grid four stats-grid" id="adminStats"></section>
+      <section class="panel table-wrap" style="margin-top: 16px">
+        <div class="panel-header">
+          <div>
+            <h2>Usuarios cadastrados</h2>
+            <p id="usersSummary" class="muted">Carregando usuarios...</p>
+          </div>
+          <div id="adminFilterChips" class="filter-chips"></div>
+        </div>
+        <form id="filtersForm" class="form" style="margin-bottom: 14px">
+          <div class="grid three">
+            <div class="field"><label>Busca</label><input name="search" placeholder="Nome, e-mail ou SIAPE" /></div>
+            <div class="field">
+              <label>Perfil</label>
+              <select name="perfil">
+                <option value="">Todos</option>
+                <option value="ESTUDANTE_PESQUISADOR">Solicitante</option>
+                <option value="SECRETARIA">Secretaria</option>
+                <option value="MEMBRO_CEUA">Membro CEUA</option>
+                <option value="ADMIN">Administrador</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Status de acesso</label>
+              <select name="status_acesso">
+                <option value="">Todos</option>
+                <option value="PENDENTE_VALIDACAO">Pendente</option>
+                <option value="ATIVO">Ativo</option>
+                <option value="EXPIRADO">Expirado</option>
+                <option value="SUSPENSO">Suspenso</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid three">
+            <div class="field">
+              <label>Validacao</label>
+              <select name="cadastro_validado">
+                <option value="">Todos</option>
+                <option value="true">Validados</option>
+                <option value="false">Pendentes</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Reativacao</label>
+              <select name="reativacao_pendente">
+                <option value="">Todos</option>
+                <option value="true">Solicitada</option>
+                <option value="false">Sem solicitacao pendente</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Por pagina</label>
+              <select name="page_size">
+                <option value="5">5</option>
+                <option value="10">10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+              </select>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="submit">Filtrar</button>
+            <button class="ghost" type="button" id="clearFilters">Limpar</button>
+          </div>
+        </form>
+        <table>
+          <thead><tr><th>Nome</th><th>Perfis</th><th>Acesso</th><th>Institucional</th><th>Protocolos</th><th>Acoes</th></tr></thead>
+          <tbody id="users"></tbody>
+        </table>
+        <div class="actions" style="margin-top: 14px">
+          <button class="ghost" type="button" id="prevPage">Anterior</button>
+          <span id="pageInfo" class="muted"></span>
+          <button class="ghost" type="button" id="nextPage">Proxima</button>
+        </div>
+      </section>
+      <div id="userEditorBackdrop" class="drawer-backdrop hidden"></div>
+      <aside id="userEditor" class="drawer hidden" aria-hidden="true">
+        <div class="drawer-head">
+          <div>
+            <h2>Editar usuario</h2>
+            <p id="editorSubtitle" class="muted">Ajuste perfis, status e dados institucionais.</p>
+          </div>
+          <button class="ghost" type="button" id="closeEditor">Fechar</button>
+        </div>
+        <form id="editorForm" class="form">
+          <div class="grid two">
+            <div class="field"><label for="editorNome">Nome</label><input id="editorNome" name="nome" required /></div>
+            <div class="field"><label for="editorEmail">E-mail</label><input id="editorEmail" name="email" type="email" readonly /></div>
+          </div>
+          <fieldset class="fieldset">
+            <legend>Perfis</legend>
+            <label><input type="checkbox" name="perfis" value="ESTUDANTE_PESQUISADOR" /> Solicitante</label>
+            <label><input type="checkbox" name="perfis" value="SECRETARIA" /> Secretaria</label>
+            <label><input type="checkbox" name="perfis" value="MEMBRO_CEUA" /> Membro CEUA</label>
+            <label><input type="checkbox" name="perfis" value="ADMIN" /> Administrador</label>
+          </fieldset>
+          <div class="grid two">
+            <div class="field">
+              <label for="editorStatus">Status de acesso</label>
+              <select id="editorStatus" name="status_acesso">
+                <option value="PENDENTE_VALIDACAO">Pendente</option>
+                <option value="ATIVO">Ativo</option>
+                <option value="EXPIRADO">Expirado</option>
+                <option value="SUSPENSO">Suspenso</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="editorExpira">Expira em</label>
+              <input id="editorExpira" name="acesso_expira_em" type="datetime-local" />
+            </div>
+          </div>
+          <div class="field">
+            <label><input id="editorValidado" name="cadastro_validado" type="checkbox" /> Cadastro validado para submissao</label>
+          </div>
+          <div class="field">
+            <label for="editorMotivo">Motivo da expiracao ou suspensao</label>
+            <input id="editorMotivo" name="motivo_expiracao" />
+          </div>
+          <div class="grid two">
+            <div class="field"><label for="editorSiape">SIAPE/matricula</label><input id="editorSiape" name="siape_matricula" /></div>
+            <div class="field"><label for="editorFuncao">Funcao</label><input id="editorFuncao" name="funcao" /></div>
+          </div>
+          <div class="grid two">
+            <div class="field"><label for="editorCampus">Campus/centro</label><input id="editorCampus" name="campus_centro" /></div>
+            <div class="field"><label for="editorCurso">Curso/departamento</label><input id="editorCurso" name="curso_departamento" /></div>
+          </div>
+          <div class="field">
+            <small id="editorMeta" class="muted"></small>
+          </div>
+          <section class="user-protocols-panel">
+            <div class="section-head compact">
+              <div>
+                <h3>Protocolos do usuario</h3>
+                <p id="editorProtocolSummary" class="muted">Carregando...</p>
+              </div>
+            </div>
+            <div class="protocol-search">
+              <input id="editorProtocolSearch" type="search" placeholder="Buscar por titulo ou numero do protocolo" />
+              <select id="editorProtocolStatus">
+                <option value="">Todos os status</option>
+                <option value="RASCUNHO">Rascunho</option>
+                <option value="SUBMETIDO">Submetido</option>
+                <option value="EM_TRIAGEM">Em triagem</option>
+                <option value="DISTRIBUIDO">Distribuido</option>
+                <option value="EM_JULGAMENTO">Em julgamento</option>
+                <option value="COM_PENDENCIA">Com pendencia</option>
+                <option value="CONCLUIDO">Concluido</option>
+              </select>
+              <button class="ghost" type="button" id="editorProtocolSearchButton">Buscar</button>
+            </div>
+            <div id="editorProtocolList" class="protocol-list-admin"></div>
+            <div class="actions">
+              <button class="ghost" type="button" id="editorProtocolPrev">Anterior</button>
+              <span id="editorProtocolPageInfo" class="muted"></span>
+              <button class="ghost" type="button" id="editorProtocolNext">Proxima</button>
+            </div>
+          </section>
+          <div class="actions">
+            <button type="submit">Salvar alteracoes</button>
+            <button class="secondary" type="button" id="editorResetPassword">Resetar senha</button>
+            <button class="danger" type="button" id="editorDisableUser">Desativar</button>
+          </div>
+        </form>
+      </aside>
+    </main>
+    <script type="module" src="../../assets/admin-usuarios.js?v=20260618-demo"></script>
+  </body>
+</html>
+
+

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Consulta de usuarios | CEUA CAFS-UFPI</title>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20260617-7" />
+  </head>
+  <body>
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Consulta operacional</span>
+          <h1>Consulta de usuarios</h1>
+          <p class="muted">Localize pessoas e veja rapidamente os protocolos vinculados, sem expor comandos administrativos.</p>
+        </div>
+        <a class="button ghost" href="../../pages/dashboard.html">Voltar</a>
+      </div>
+      <div data-message class="message"></div>
+      <section class="grid four stats-grid" id="consultaStats"></section>
+      <section class="panel table-wrap">
+        <div class="panel-header">
+          <div>
+            <h2>Base de usuarios</h2>
+            <p id="usersSummary" class="muted">Carregando usuarios...</p>
+          </div>
+          <div id="usersFilterChips" class="filter-chips"></div>
+        </div>
+        <form id="filtersForm" class="form" style="margin-bottom: 14px">
+          <div class="grid three">
+            <div class="field"><label>Busca</label><input name="search" placeholder="Nome, e-mail ou SIAPE" /></div>
+            <div class="field">
+              <label>Perfil</label>
+              <select name="perfil">
+                <option value="">Todos</option>
+                <option value="ESTUDANTE_PESQUISADOR">Solicitante</option>
+                <option value="SECRETARIA">Secretaria</option>
+                <option value="MEMBRO_CEUA">Membro CEUA</option>
+                <option value="ADMIN">Administrador</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Por pagina</label>
+              <select name="page_size">
+                <option value="5">5</option>
+                <option value="10">10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+              </select>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="submit">Filtrar</button>
+            <button class="ghost" type="button" id="clearFilters">Limpar</button>
+          </div>
+        </form>
+        <table>
+          <thead><tr><th>Nome</th><th>Perfis</th><th>Institucional</th><th>Protocolos</th><th>Acoes</th></tr></thead>
+          <tbody id="users"></tbody>
+        </table>
+        <div class="actions" style="margin-top: 14px">
+          <button class="ghost" type="button" id="prevPage">Anterior</button>
+          <span id="pageInfo" class="muted"></span>
+          <button class="ghost" type="button" id="nextPage">Proxima</button>
+        </div>
+      </section>
+      <div id="userViewerBackdrop" class="drawer-backdrop hidden"></div>
+      <aside id="userViewer" class="drawer hidden" aria-hidden="true">
+        <div class="drawer-head">
+          <div>
+            <h2>Consulta do usuario</h2>
+            <p id="viewerSubtitle" class="muted">Dados para acompanhamento operacional.</p>
+          </div>
+          <button class="ghost" type="button" id="closeViewer">Fechar</button>
+        </div>
+        <section class="form">
+          <div class="grid two">
+            <div class="field"><label>Nome</label><input id="viewerNome" readonly /></div>
+            <div class="field"><label>E-mail</label><input id="viewerEmail" readonly /></div>
+          </div>
+          <div class="grid two">
+            <div class="field"><label>SIAPE/matricula</label><input id="viewerSiape" readonly /></div>
+            <div class="field"><label>Funcao</label><input id="viewerFuncao" readonly /></div>
+          </div>
+          <div class="grid two">
+            <div class="field"><label>Campus/centro</label><input id="viewerCampus" readonly /></div>
+            <div class="field"><label>Curso/departamento</label><input id="viewerCurso" readonly /></div>
+          </div>
+          <div class="field">
+            <label>Perfis</label>
+            <div id="viewerProfiles" class="tag-list"></div>
+          </div>
+          <section class="user-protocols-panel">
+            <div class="section-head compact">
+              <div>
+                <h3>Protocolos do usuario</h3>
+                <p id="viewerProtocolSummary" class="muted">Carregando...</p>
+              </div>
+            </div>
+            <div class="protocol-search">
+              <input id="viewerProtocolSearch" type="search" placeholder="Buscar por titulo ou numero do protocolo" />
+              <select id="viewerProtocolStatus">
+                <option value="">Todos os status</option>
+                <option value="RASCUNHO">Rascunho</option>
+                <option value="SUBMETIDO">Submetido</option>
+                <option value="EM_TRIAGEM">Em triagem</option>
+                <option value="DISTRIBUIDO">Distribuido</option>
+                <option value="EM_JULGAMENTO">Em julgamento</option>
+                <option value="COM_PENDENCIA">Com pendencia</option>
+                <option value="CONCLUIDO">Concluido</option>
+              </select>
+              <button class="ghost" type="button" id="viewerProtocolSearchButton">Buscar</button>
+            </div>
+            <div id="viewerProtocolList" class="protocol-list-admin"></div>
+            <div class="actions">
+              <button class="ghost" type="button" id="viewerProtocolPrev">Anterior</button>
+              <span id="viewerProtocolPageInfo" class="muted"></span>
+              <button class="ghost" type="button" id="viewerProtocolNext">Proxima</button>
+            </div>
+          </section>
+        </section>
+      </aside>
+    </main>
+    <script type="module" src="../../assets/usuarios-consulta.js?v=20260618-demo"></script>
+  </body>
+</html>
+
+

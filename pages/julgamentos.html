@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Julgamentos | CEUA CAFS-UFPI</title>
+    <link rel="stylesheet" href="../assets/styles.css?v=20260617-7" />
+  </head>
+  <body>
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Relatoria</span>
+          <h1>Julgamentos e pareceres</h1>
+          <p class="muted">Area de relatoria com filtros, selecao assistida e historico consolidado do parecer.</p>
+        </div>
+        <a class="button ghost" href="../pages/dashboard.html">Voltar</a>
+      </div>
+      <div data-message class="message"></div>
+      <section class="grid four stats-grid" id="reviewStats"></section>
+      <section id="judgmentWorkspace" class="grid two">
+        <aside class="panel form">
+          <h2>Protocolos atribuidos</h2>
+          <p id="assignmentSummary" class="muted">Selecione um protocolo para emitir ou consultar pareceres.</p>
+          <div class="grid two">
+            <div class="field"><label>Busca</label><input id="assignmentSearch" placeholder="Titulo ou numero" /></div>
+            <div class="field">
+              <label>Status</label>
+              <select id="assignmentStatus">
+                <option value="">Todos</option>
+                <option value="DISTRIBUIDO">Distribuido</option>
+                <option value="EM_JULGAMENTO">Em julgamento</option>
+                <option value="COM_PENDENCIA">Com pendencia</option>
+                <option value="CONCLUIDO">Concluido</option>
+              </select>
+            </div>
+          </div>
+          <div id="assignmentList" class="assignment-list"></div>
+        </aside>
+        <div class="grid">
+          <form id="reviewForm" class="panel form hidden">
+            <h2>Emitir parecer</h2>
+            <div id="selectedMeta" class="selection-meta"></div>
+            <input id="selectedProtocolId" name="protocolo_id" type="hidden" required />
+            <div class="grid two">
+              <div class="field">
+                <label>Tipo de ata</label>
+                <select name="tipo_ata">
+                  <option value="ORDINARIA">Ordinaria</option>
+                  <option value="EXTRAORDINARIA">Extraordinaria</option>
+                  <option value="AD_REFERENDUM">Ad referendum</option>
+                </select>
+              </div>
+              <div class="field"><label>Data da ata</label><input name="data_ata" type="date" required /></div>
+            </div>
+            <div class="field">
+              <label>Resultado</label>
+              <select name="status_julgamento">
+                <option value="APROVADO">Aprovado</option>
+                <option value="COM_PENDENCIA">Com pendencia</option>
+                <option value="NAO_APROVADO">Nao aprovado</option>
+              </select>
+            </div>
+            <div class="field"><label>Parecer textual</label><textarea name="parecer_textual" minlength="20" required></textarea></div>
+            <button id="emitButton" type="submit">Emitir parecer</button>
+          </form>
+          <section class="panel form">
+            <h2>Historico de pareceres</h2>
+            <p id="emptyState" class="muted hidden">Selecione um protocolo para consultar o historico.</p>
+            <div id="reviews" class="grid"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="../assets/julgamentos.js?v=20260618-demo"></script>
+  </body>
+</html>
+
+

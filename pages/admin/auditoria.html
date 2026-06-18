@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Auditoria | CEUA CAFS-UFPI</title>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20260617-4" />
+  </head>
+  <body>
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1>Auditoria</h1>
+          <p class="muted">Eventos imutaveis de login, submissao, status, anexos e pareceres.</p>
+        </div>
+        <button id="refreshBtn" type="button">Atualizar</button>
+      </div>
+      <div data-message class="message"></div>
+      <section class="panel table-wrap">
+        <table>
+          <thead><tr><th>Data</th><th>Acao</th><th>Usuario</th><th>IP</th><th>Contexto</th></tr></thead>
+          <tbody id="logs"></tbody>
+        </table>
+      </section>
+    </main>
+    <script type="module" src="../../assets/auditoria.js?v=20260618-demo"></script>
+  </body>
+</html>
+
+

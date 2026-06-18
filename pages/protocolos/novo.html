@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Novo protocolo | CEUA CAFS-UFPI</title>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20260617-4" />
+  </head>
+  <body>
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1>Novo protocolo</h1>
+          <p class="muted">Preencha os dados principais. O protocolo nasce como rascunho.</p>
+          <p class="muted">Escolha apenas o formulario CEUA que corresponde a sua necessidade. Eles nao precisam ser preenchidos em sequencia.</p>
+        </div>
+        <a class="button ghost" href="../../pages/dashboard.html">Voltar</a>
+      </div>
+      <div data-message class="message"></div>
+      <form id="formProtocolo" class="form panel">
+        <h2>Identificacao</h2>
+        <div class="grid two">
+          <div class="field">
+            <label for="titulo">Titulo da atividade</label>
+            <input id="titulo" name="titulo_atividade" required minlength="5" />
+            <small class="field-helper" aria-hidden="true">&nbsp;</small>
+          </div>
+          <input id="comite" name="comite_destino" type="hidden" value="CEUA" />
+          <div class="field">
+            <label for="tipo">Tipo de formulario</label>
+            <select id="tipo" name="tipo_formulario" required>
+            </select>
+            <small id="templateDescricao" class="muted"></small>
+          </div>
+        </div>
+        <div class="grid two">
+          <div class="field">
+            <label for="inicio">Data de inicio</label>
+            <input id="inicio" name="data_inicio" type="date" />
+          </div>
+          <div class="field">
+            <label for="termino">Data de termino</label>
+            <input id="termino" name="data_termino" type="date" />
+          </div>
+        </div>
+
+        <section id="ceuaFields" class="form">
+          <div id="documentosObrigatorios" class="panel subtle"></div>
+          <div id="dynamicFields" class="form"></div>
+        </section>
+
+        <div class="actions">
+          <button type="submit">Salvar rascunho</button>
+          <a class="button ghost" href="../../pages/dashboard.html">Cancelar</a>
+        </div>
+      </form>
+    </main>
+    <script type="module" src="../../assets/protocolo-novo.js?v=20260618-demo"></script>
+  </body>
+</html>
+
+
